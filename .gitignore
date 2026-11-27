@@ -1,0 +1,23 @@
+
+# Build output
+build/
+cmake-build-*/
+
+# Compiled executables and object files
+*.exe
+*.o
+*.obj
+*.a
+*.dll
+
+# Debug files
+*.pdb
+*.ilk
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
