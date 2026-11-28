@@ -1,15 +1,26 @@
 #pragma once
 
-#include <vector>
 #include <string>
+#include <vector>
+#include <cstddef>
 
-// Responsible for finding the Top-K closest vectors.
+class VectorStore;
+class DistanceMetric;
+
+
+// Represents one search result
+struct SearchResult {
+    std::string id;
+    double distance;
+};
+
 
 class SearchEngine {
-
-private:
-    // Search-related configuration and dependencies
-
 public:
-    // Top-K search functionality
+    std::vector<SearchResult> search(
+        const VectorStore& store,
+        const std::vector<double>& query,
+        std::size_t k,
+        const DistanceMetric& metric
+    ) const;
 };

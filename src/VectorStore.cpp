@@ -70,3 +70,9 @@ std::size_t VectorStore::getDimension() const
 {
     return dimension;
 }
+
+const std::unordered_map<std::string, std::vector<double>>&
+VectorStore::getAllVectors() const
+{
+    return vectors;
+}

@@ -38,4 +38,7 @@ public:
 
     // Return the configured vector dimension
     std::size_t getDimension() const;
+
+    const std::unordered_map<std::string, std::vector<double>>&
+    getAllVectors() const;
 };
