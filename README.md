@@ -418,3 +418,16 @@ It coordinates them to provide the complete functionality of the application.
 
 Building Mini-VectorForge helped me understand how these OOP concepts work together in a single project, especially how abstraction, inheritance and polymorphism can make code more flexible and easier to extend.
 
+## Limitations and Future Improvements
+
+The current implementation uses a brute-force search approach, where every stored vector is checked against the query vector. While this works well for smaller datasets, the number of distance calculations increases as the number of stored vectors grows.
+
+Some possible improvements for future versions include:
+
+- **IVF (Inverted File Index):** Dividing vectors into clusters and searching only through selected clusters instead of scanning the entire store.
+- **HNSW (Hierarchical Navigable Small World):** Using a graph-based indexing structure to navigate towards similar vectors without checking every stored vector.
+- **Performance Benchmarking:** Comparing brute-force search, IVF and HNSW in terms of search time, memory usage and accuracy.
+- **Index Persistence:** Saving the indexing structure so that it does not need to be rebuilt every time the application restarts.
+
+These improvements could make the engine more efficient when working with larger datasets. The current project focuses on implementing the fundamental storage, distance calculation and search operations before exploring more advanced indexing techniques.
+
