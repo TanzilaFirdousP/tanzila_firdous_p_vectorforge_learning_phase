@@ -1,23 +1,45 @@
 
-# Build output
+# ==============================
+# CMake build files
+# ==============================
 build/
 cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
 
-# Compiled executables and object files
+# ==============================
+# Compiled executables and objects
+# ==============================
 *.exe
 *.o
 *.obj
 *.a
 *.dll
 
+# ==============================
 # Debug files
+# ==============================
 *.pdb
 *.ilk
 
+# ==============================
 # IDE files
+# ==============================
 .vscode/
 .idea/
 
+# ==============================
 # Temporary files
+# ==============================
 *.tmp
 *.log
+
+# ==============================
+# VectorForge runtime and test logs
+# ==============================
+operations.txt
+operations_old.txt
+test_recovery_log.txt
+engine_test.txt
