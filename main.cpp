@@ -1,5 +1,6 @@
 
 #include <iostream>
+#include <sstream>
 #include <vector>
 #include <string>
 #include <limits>
@@ -11,6 +12,7 @@ using namespace std;
 
 
 // Read exactly 'dimension' values from the user
+
 bool readVectorValues(size_t dimension, vector<double>& values) {
 
     values.clear();
@@ -19,16 +21,20 @@ bool readVectorValues(size_t dimension, vector<double>& values) {
 
     for (size_t i = 0; i < dimension; i++) {
 
+        string line;
         double value;
 
         cout << "Value " << i + 1 << ": ";
 
-        if (!(cin >> value)) {
+        getline(cin, line);
 
-            cout << "Invalid input. Please enter numeric values." << endl;
+        stringstream input(line);
 
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        char extra;
+
+        if (!(input >> value) || (input >> extra)) {
+
+            cout << "Invalid input. Please enter exactly one numeric value." << endl;
 
             return false;
         }
@@ -36,10 +42,9 @@ bool readVectorValues(size_t dimension, vector<double>& values) {
         values.push_back(value);
     }
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
     return true;
 }
+
 
 
 // Display the main menu
@@ -129,7 +134,6 @@ int main() {
 
             switch (choice) {
 
-
                 // OPTION 1: INSERT / UPDATE
 
                 case 1: {
@@ -141,27 +145,38 @@ int main() {
                     cout << "Enter vector ID: ";
                     getline(cin, id);
 
+                    // Reject empty or whitespace-only IDs
+                    if (id.find_first_not_of(" \t") == string::npos) {
+
+                        cout << "Invalid ID. Vector ID cannot be empty." << endl;
+                        break;
+                    }
+
                     vector<double> values;
 
                     if (!readVectorValues(dimension, values)) {
                         break;
                     }
+
                     try {
-                            if (engine.insert(id, values)) {
 
-                                cout << "Vector inserted / updated successfully!" << endl;
-                            }
-                            else {
+                        if (engine.insert(id, values)) {
 
-                                cout << "Insertion failed. Check the ID and vector dimensions." << endl;
-                            }
+                            cout << "Vector inserted / updated successfully!" << endl;
                         }
+                        else {
+
+                            cout << "Insertion failed. Check the ID and vector dimensions." << endl;
+                        }
+                    }
                     catch (const exception& error) {
 
-                            cout << "Insertion error: " << error.what() << endl;
-                        }
+                        cout << "Insertion error: " << error.what() << endl;
+                    }
+
                     break;
                 }
+
 
 
                 // OPTION 2: DELETE
